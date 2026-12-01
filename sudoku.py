@@ -1,39 +1,17 @@
 import os
 def clear_term():
     os.system('cls' if os.name == 'nt' else 'clear')
+import time
+try:
+    import pydirectinput as pydi
+except ImportError:
+    pydi = None
+    print("pydirectinput is not installed")
+    print("Put this into terminal: pip install pydirectinput")
+    input("Press enter to close the program")
+    os._exit(0)
 
-#blanksudokuBoard = [
-#    [ 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ], #row 1
-               #|           |
-#    [ 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ], #row 2
-               #|           |
-#    [ 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ], #row 3
-#---------------|-----------|----------------------
-#    [ 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ], #row 4
-               #|           |
-#    [ 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ], #row 5
-               #|           |
-#    [ 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ], #row 6
-#---------------|-----------|----------------------
-#    [ 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ], #row 7
-               #|           |
-#    [ 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ], #row 8
-               #|           |
-#    [ 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ]  #row 9
-               #|           |
-#]
-FILLEDsudokuBoard = [#|           |
-    [0, 0, 0, 0, 0, 0, 0, 3, 0],
-    [0, 4, 0, 6, 8, 7, 0, 0, 0],
-    [0, 0, 0, 0, 1, 0, 0, 7, 0],
-    [0, 0, 0, 3, 4, 0, 0, 0, 0],
-    [8, 0, 0, 0, 0, 0, 0, 0, 4],
-    [4, 0, 3, 0, 0, 0, 0, 6, 5],
-    [0, 0, 5, 4, 0, 0, 0, 0, 0],
-    [0, 0, 0, 1, 6, 0, 0, 8, 0],
-    [0, 1, 9, 0, 3, 8, 7, 0, 0]
-               #|           |
-]
+
 sudokuBoard = [
     [ 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 , 0 ], #row 1
                #|           |
@@ -385,7 +363,7 @@ def loopBoard(sudokuBoard, sudokuBoardNotes):
             return(sudokuBoard)
             done = True
         if(done):
-            print(n)
+            #print(n)
             n=999
         n +=1
     return(sudokuBoard)
@@ -447,13 +425,34 @@ def check_board(sudokuBoard):
     checkingNums = []
     return(True)
     
+def fillInBoard(sudokuBoard):
+    input("Press enter to continue, select the top left cell on sudoku.com, after 5 seconds the board will be filled in")
+    time.sleep(5)
+    for r in range(0,9):
+        for c in range(0,9):
+            pydi.keyDown(str(sudokuBoard[r][c]))
+            pydi.keyUp(str(sudokuBoard[r][c]))
+            #pydi.press(str(sudokuBoard[r][c]))
+            #time.sleep(0.01)
+            #pydi.press('right')
+            pydi.keyDown('right')
+            pydi.keyUp('right')
+        #pydi.press('down')
+        pydi.keyDown('down')
+        pydi.keyUp('down')
+        #time.sleep(0.01)    
+        for i in range(0,9):
+            pydi.keyDown('left')
+            pydi.keyUp('left')
+            #pydi.press('left')
+            #time.sleep(0.01)
 
 
 def main():
     continueBool = False
     while(not continueBool):
         clear_term()
-        print("1: Custom Board\n2:Demo Board Easy\n3:Demo Board Hard\n4:Demo Board Extreme")
+        print("1: Custom Board\n2: Demo Board Easy\n3: Demo Board Hard\n4: Demo Board Extreme")
         selectBoard = input("Select an option: ")
         if(selectBoard=="1"):
             sudokuBoard = input_Board()
@@ -477,6 +476,8 @@ def main():
     input("Press enter to print the solved board: ")
     clear_term()
     printBoard(sudokuBoardSolved)
+    if input("Would you like to fill in the board? y/n: ") == "y":
+        fillInBoard(sudokuBoardSolved)
     if input("Would you like to try again? y/n: ") == "y":
         main()
     return()
